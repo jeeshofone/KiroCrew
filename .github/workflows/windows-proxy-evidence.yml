@@ -26,26 +26,17 @@ jobs:
         with:
           path: harness
 
-      - name: Upstream source at base
+      - name: PR head (9c98c3b732)
         uses: actions/checkout@v4
         with:
           repository: kirodotdev/KiroCrew
-          ref: b6091e46a28c5e8e3b65d71c1e711634d58f95c8
+          ref: 9c98c3b732047556e9106993308dd30b9361b0e3
           path: src
           sparse-checkout: |
             src
             pyproject.toml
             README.md
             LICENSE
-
-      - name: Apply the candidate patch
-        shell: pwsh
-        working-directory: src
-        run: |
-          git config user.email evidence@example.invalid
-          git config user.name evidence
-          git apply --include='src/*' ..\harness\tools\evidence\candidate.patch
-          git status --short
 
       - uses: actions/setup-python@v5
         with:
@@ -90,17 +81,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: harness
-      - name: PR head (14e668368d)
+      - name: PR head (9c98c3b732)
         uses: actions/checkout@v4
         with:
           repository: kirodotdev/KiroCrew
-          ref: 14e668368d1a5a51d4ed8d9b98179dd76070f319
+          ref: 9c98c3b732047556e9106993308dd30b9361b0e3
           path: head
-      - name: Main at the PR base (e21208a2d7)
+      - name: Main at the PR base (05a43904d4)
         uses: actions/checkout@v4
         with:
           repository: kirodotdev/KiroCrew
-          ref: e21208a2d73e2cc74510708ea1a7556d43150b3f
+          ref: 05a43904d4a1333da6edae72f2c79e7e18e90663
           path: main
       - uses: actions/setup-python@v5
         with:
