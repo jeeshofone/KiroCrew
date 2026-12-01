@@ -67,7 +67,13 @@ asyncio.run(_slack_async())
 
 
 async def _telegram() -> str:
-    client = TelegramClient(token="123456:bogus-token-for-evidence")
+    from kiro_crew.telegram.client_http import _resolve_proxy_off_loop
+
+    # Built as telegram/gateway.py does: the async caller resolves the proxy.
+    client = TelegramClient(
+        token="123456:bogus-token-for-evidence",
+        proxy=await _resolve_proxy_off_loop(),
+    )
     print("telegram client._proxy:", client._proxy)
     out["telegram_proxy"] = client._proxy
     try:
